@@ -1,0 +1,22 @@
+{
+  "name": "@veritio/example-storage-mysql-mariadb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "workspaces": [
+    "../../sdks/typescript",
+    "../../storage"
+  ],
+  "dependencies": {
+    "@veritio/core": "workspace:*",
+    "@veritio/storage": "workspace:*",
+    "mariadb": "^3.5.3",
+    "mysql2": "^3.22.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "^6.0.3"
+  }
+}

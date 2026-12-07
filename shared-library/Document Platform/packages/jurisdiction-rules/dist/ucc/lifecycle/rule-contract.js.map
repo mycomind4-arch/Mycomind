@@ -1,0 +1,1 @@
+{"version":3,"file":"rule-contract.js","sourceRoot":"","sources":["../../../src/ucc/lifecycle/rule-contract.ts"],"names":[],"mappings":"AAgBA,MAAM,UAAU,uBAAuB,CAAC,KAIvC;IACC,OAAO,KAAK,CAAC,QAAQ,CAAC,OAAO,CAAuB;QAClD,MAAM,EAAE,eAAe;QACvB,YAAY,EAAE,KAAK,CAAC,YAAY;QAChC,IAAI,EAAE,KAAK,CAAC,IAAI;KACjB,CAAC,CAAC;AACL,CAAC"}

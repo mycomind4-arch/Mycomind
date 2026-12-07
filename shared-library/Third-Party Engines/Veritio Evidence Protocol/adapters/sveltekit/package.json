@@ -1,0 +1,55 @@
+{
+  "name": "@veritio/sveltekit",
+  "version": "0.0.4",
+  "description": "SvelteKit adapter for recording Veritio audit trail evidence from server-side actions and endpoints.",
+  "homepage": "https://getveritio.com",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getveritio/veritio.git",
+    "directory": "adapters/sveltekit"
+  },
+  "keywords": [
+    "sveltekit",
+    "audit-trail",
+    "evidence",
+    "actions",
+    "endpoints",
+    "typescript"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.d.ts",
+    "dist/index.d.ts.map",
+    "dist/index.js",
+    "dist/index.js.map",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "test": "bun test src"
+  },
+  "peerDependencies": {
+    "@sveltejs/kit": ">=2.65.1",
+    "@veritio/core": ">=0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sveltejs/kit": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@veritio/core": "workspace:*"
+  }
+}

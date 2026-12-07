@@ -1,0 +1,1 @@
+{"version":3,"file":"browser-access-token.js","sourceRoot":"","sources":["../../src/browser-access-token.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;;;;GAaG;AACH,IAAI,QAAQ,GAA0C,IAAI,CAAC;AAE3D,MAAM,UAAU,mCAAmC,CAAC,IAAkC;IACpF,QAAQ,GAAG,IAAI,CAAC;AAClB,CAAC;AAED,MAAM,UAAU,sBAAsB;IACpC,OAAO,QAAQ,CAAC,CAAC,CAAC,QAAQ,EAAE,CAAC,CAAC,CAAC,OAAO,CAAC,OAAO,CAAC,IAAI,CAAC,CAAC;AACvD,CAAC"}

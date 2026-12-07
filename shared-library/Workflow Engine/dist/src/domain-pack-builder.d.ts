@@ -1,0 +1,31 @@
+import type { DomainPack, GoldStandardInput, StageResult } from "./gold-standard-pipeline.js";
+export type DomainStageHandler = (input: GoldStandardInput, prior: readonly StageResult[]) => Promise<StageResult>;
+export type InitialStageHandler = (input: GoldStandardInput) => Promise<StageResult>;
+export type DomainPackHandlers = {
+    security?: InitialStageHandler;
+    classification?: InitialStageHandler;
+    extraction?: InitialStageHandler;
+    understand?: DomainStageHandler;
+    facts?: DomainStageHandler;
+    provenance?: DomainStageHandler;
+    timeline?: DomainStageHandler;
+    deadline?: DomainStageHandler;
+    requirements?: DomainStageHandler;
+    contradiction?: DomainStageHandler;
+    findings?: DomainStageHandler;
+    discrepancy?: DomainStageHandler;
+    evidence?: DomainStageHandler;
+    research?: DomainStageHandler;
+    risk?: DomainStageHandler;
+    strategy?: DomainStageHandler;
+    draft?: DomainStageHandler;
+    draftProvenance?: DomainStageHandler;
+    validation?: DomainStageHandler;
+    review?: DomainStageHandler;
+    approval?: DomainStageHandler;
+    mailing?: DomainStageHandler;
+    tracking?: DomainStageHandler;
+    proofAudit?: DomainStageHandler;
+};
+export declare function buildDomainPack(id: string, handlers: DomainPackHandlers): DomainPack;
+//# sourceMappingURL=domain-pack-builder.d.ts.map

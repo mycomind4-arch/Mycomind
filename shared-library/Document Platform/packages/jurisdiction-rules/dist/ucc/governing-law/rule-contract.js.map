@@ -1,0 +1,1 @@
+{"version":3,"file":"rule-contract.js","sourceRoot":"","sources":["../../../src/ucc/governing-law/rule-contract.ts"],"names":[],"mappings":"AAiBA,MAAM,UAAU,0BAA0B,CAAC,KAI1C;IACC,OAAO,KAAK,CAAC,QAAQ,CAAC,OAAO,CAA0B;QACrD,MAAM,EAAE,mBAAmB;QAC3B,YAAY,EAAE,KAAK,CAAC,YAAY;QAChC,IAAI,EAAE,KAAK,CAAC,IAAI;KACjB,CAAC,CAAC;AACL,CAAC"}

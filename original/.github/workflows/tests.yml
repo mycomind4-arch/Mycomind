@@ -1,0 +1,28 @@
+name: MycoMind checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Compile Python
+        run: python -m compileall -q app
+      - name: Lint
+        run: ruff check app tests
+      - name: Test
+        run: pytest -q
+      - name: Check browser JavaScript
+        run: node --check static/app.js

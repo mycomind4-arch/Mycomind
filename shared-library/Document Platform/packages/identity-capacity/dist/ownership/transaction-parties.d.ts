@@ -1,0 +1,1 @@
+//# sourceMappingURL=transaction-parties.d.ts.map

@@ -1,0 +1,25 @@
+---
+title: "API Key Check"
+openapi: "GET /check"
+description: "Verify if your API key is valid"
+---
+
+Use this endpoint to verify if your API key is valid and working correctly.
+
+
+<RequestExample>
+```bash
+curl --request GET \
+  --url 'http://localhost:2003/api/v1/check' \
+  --header 'x-api-key: <your-api-key>'
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "success": true,
+  "data": "ok"
+}
+```
+</ResponseExample> 

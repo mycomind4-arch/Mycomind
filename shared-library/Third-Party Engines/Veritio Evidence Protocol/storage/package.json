@@ -1,0 +1,69 @@
+{
+  "name": "@veritio/storage",
+  "version": "0.4.8",
+  "description": "Host-injected storage adapters for Veritio audit trail evidence.",
+  "homepage": "https://getveritio.com",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getveritio/veritio.git",
+    "directory": "storage"
+  },
+  "keywords": [
+    "audit-trail",
+    "evidence",
+    "tamper-evident",
+    "postgres",
+    "mysql",
+    "mongodb",
+    "redis"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./conformance": {
+      "types": "./dist/conformance.d.ts",
+      "import": "./dist/conformance.js",
+      "default": "./dist/conformance.js"
+    },
+    "./retention": {
+      "types": "./dist/retention.d.ts",
+      "import": "./dist/retention.js",
+      "default": "./dist/retention.js"
+    },
+    "./version": {
+      "types": "./dist/version.d.ts",
+      "import": "./dist/version.js",
+      "default": "./dist/version.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run --cwd ../sdks/typescript build && node ../node_modules/typescript/bin/tsc -p tsconfig.build.json",
+    "typecheck": "bun run --cwd ../sdks/typescript build && node ../node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit",
+    "test": "bun run --cwd ../sdks/typescript build && bun test src integration",
+    "test:stress": "bun run --cwd ../sdks/typescript build && bun test stress --timeout 60000",
+    "db:up": "docker compose -f docker-compose.yml up -d --wait postgres mysql mariadb mongo minio clickhouse && docker compose -f docker-compose.yml run --rm minio-init",
+    "db:down": "docker compose -f docker-compose.yml down -v",
+    "test:live": "VERITIO_POSTGRES_TEST_URL=postgresql://veritio:veritio@127.0.0.1:54391/veritio VERITIO_NEON_TEST_URL=postgresql://veritio:veritio@127.0.0.1:54391/veritio VERITIO_MYSQL_TEST_URL=mysql://root:veritio@127.0.0.1:33061/veritio VERITIO_MARIADB_TEST_URL=mysql://root:veritio@127.0.0.1:33071/veritio VERITIO_MONGODB_TEST_URL='mongodb://127.0.0.1:27021/veritio?replicaSet=rs0' VERITIO_S3_TEST_ENDPOINT=http://127.0.0.1:39000 VERITIO_S3_TEST_ACCESS_KEY_ID=veritio VERITIO_S3_TEST_SECRET_ACCESS_KEY=veritio-local VERITIO_S3_TEST_BUCKET=veritio-archive VERITIO_CLICKHOUSE_TEST_ENDPOINT=http://127.0.0.1:38123 bun run test"
+  },
+  "peerDependencies": {
+    "@veritio/core": ">=0.0.0"
+  },
+  "devDependencies": {
+    "@veritio/core": "workspace:*",
+    "mongodb": "^7.3.0",
+    "mysql2": "^3.22.5",
+    "pg": "^8.21.0"
+  }
+}

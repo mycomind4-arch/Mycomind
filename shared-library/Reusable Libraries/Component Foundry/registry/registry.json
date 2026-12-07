@@ -1,0 +1,29 @@
+{
+  "name": "@mycomind/component-registry",
+  "version": "0.1.0",
+  "description": "Curated reusable UI components and application blocks for MyComind projects and AI app builders.",
+  "frameworks": ["react", "nextjs", "vite", "lovable"],
+  "installModes": ["copy-source", "npm-dependency", "adapter"],
+  "entries": [
+    {"id":"reui-data-grid","source":"reui","category":"data","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-filters","source":"reui","category":"data","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-cascader","source":"reui","category":"data","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-kanban","source":"reui","category":"workflow","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-event-calendar","source":"reui","category":"workflow","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-gantt","source":"reui","category":"workflow","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-timeline","source":"reui","category":"workflow","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-stepper","source":"reui","category":"workflow","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-sortable","source":"reui","category":"interaction","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-tree","source":"reui","category":"data","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-signature-pad","source":"reui","category":"capture","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-phone-input","source":"reui","category":"forms","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-number-field","source":"reui","category":"forms","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-date-selector","source":"reui","category":"forms","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-file-type","source":"reui","category":"documents","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-c-data-grid-9","source":"reui","category":"examples","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"reui-c-filters-5","source":"reui","category":"examples","status":"intake","license":"MIT","upstream":"https://github.com/keenthemes/reui"},
+    {"id":"assistant-ui-chat","source":"assistant-ui","category":"ai","status":"intake","license":"MIT","version":"0.15.38","upstream":"https://github.com/assistant-ui/assistant-ui"},
+    {"id":"tremor-visualizations","source":"tremor","category":"analytics","status":"intake","license":"Apache-2.0","version":"3.18.7","upstream":"https://github.com/tremorlabs/tremor-npm"},
+    {"id":"plate-editor","source":"plate","category":"documents","status":"intake","license":"MIT","version":"53.5.8","upstream":"https://github.com/udecode/plate"}
+  ]
+}

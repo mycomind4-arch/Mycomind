@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@veritio/core": ["../../sdks/typescript/src/index.ts"],
+      "@veritio/storage": ["../../storage/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

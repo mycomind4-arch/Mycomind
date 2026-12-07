@@ -1,0 +1,5 @@
+import type { WorkflowRuntimePolicy } from "../../matter-runtime-server.js";
+export declare const PRIVATE_OFFICE_VERTICAL_ID = "private-office";
+export declare const PRIVATE_OFFICE_RUNTIME_WORKFLOW_IDS: readonly ["beneficiary-information-request", "estate-property-dispute", "fiduciary-duty-concern", "probate-records-investigation", "property-estate-reconstruction", "probate-estate-administration", "probate-executor-document-request", "probate-creditor-notice", "probate-beneficiary-update", "family-trust-asset-inventory", "family-trust-distribution-request", "family-trust-beneficiary-communication", "family-trust-successor-trustee-transition", "trust-accounting-demand", "trust-beneficiary-notice"];
+export declare function getPrivateOfficeRuntimePolicy(workflowId: string): WorkflowRuntimePolicy | null;
+//# sourceMappingURL=runtime-policy.d.ts.map

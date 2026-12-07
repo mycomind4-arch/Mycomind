@@ -1,0 +1,7 @@
+import { type DefinedWorkflow } from "../../define-workflow.js";
+import type { WorkflowManifest } from "../../workflow-manifest.js";
+import { type SsaReconsiderationWorkflowProfile } from "./ssa-reconsideration-profiles.js";
+export declare const SSA_RECONSIDERATION_REQUIRED_CAPABILITIES: readonly ["identity", "matterState", "security", "secureUpload", "documentStorage", "documentScanning", "retention", "classification", "extraction", "visionAnalysis", "aiExecution", "understand", "facts", "provenance", "deadlines", "findings", "contradictions", "discrepancies", "requirements", "evidence", "research", "risk", "strategy", "draft", "draftProvenance", "validation", "blockingGate", "humanReview", "approval", "pdfGeneration", "packetAssembly", "pricing", "payment", "addressVerification", "mailing", "tracking", "notifications", "proofAudit", "archive", "resilience", "observability", "acceptanceTesting"];
+export declare function createSsaReconsiderationManifest(profile: SsaReconsiderationWorkflowProfile): DefinedWorkflow<WorkflowManifest>;
+export declare function createSsaReconsiderationManifestForWorkflow(workflowId: string): DefinedWorkflow<WorkflowManifest> | null;
+//# sourceMappingURL=ssa-reconsideration-manifest.d.ts.map

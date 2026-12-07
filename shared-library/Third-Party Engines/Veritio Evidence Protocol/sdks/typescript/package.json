@@ -1,0 +1,52 @@
+{
+  "name": "@veritio/core",
+  "version": "0.4.8",
+  "description": "Protocol-first TypeScript SDK for application audit trails, consent history, retention, and data subject workflow evidence.",
+  "homepage": "https://getveritio.com",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getveritio/veritio.git",
+    "directory": "sdks/typescript"
+  },
+  "keywords": [
+    "audit-trail",
+    "evidence",
+    "tamper-evident",
+    "consent-history",
+    "records-of-processing",
+    "data-subject-requests",
+    "retention",
+    "typescript"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./risk-score": {
+      "types": "./dist/risk-score.d.ts",
+      "import": "./dist/risk-score.js",
+      "default": "./dist/risk-score.js"
+    },
+    "./version": {
+      "types": "./dist/version.d.ts",
+      "import": "./dist/version.js",
+      "default": "./dist/version.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "test": "bun test src"
+  }
+}

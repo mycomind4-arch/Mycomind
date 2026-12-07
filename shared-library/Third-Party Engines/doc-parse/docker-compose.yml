@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: docparse
+      POSTGRES_USER: docparse
+      POSTGRES_PASSWORD: docparse
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docparse -d docparse"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment: &docparse-env
+      DOC_PARSE_ENV: production
+      DOC_PARSE_DATABASE_URL: postgresql+psycopg://docparse:docparse@postgres:5432/docparse
+      DOC_PARSE_AUTO_CREATE_SCHEMA: "true"
+      DOC_PARSE_STORAGE_BACKEND: local
+      DOC_PARSE_STORAGE_PATH: /data/storage
+      DOC_PARSE_WORK_PATH: /data/work
+      DOC_PARSE_LOCAL_ONLY: "true"
+      DOC_PARSE_PROVIDER_DOCLING_ENABLED: "false"
+      DOC_PARSE_PROVIDER_UNSTRUCTURED_ENABLED: "false"
+      DOC_PARSE_PROVIDER_PADDLEOCR_ENABLED: "false"
+      DOC_PARSE_PROVIDER_TESSERACT_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - shared-storage:/data/storage
+      - shared-work:/data/work
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["doc-parse", "worker"]
+    environment: *docparse-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - shared-storage:/data/storage
+      - shared-work:/data/work
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  shared-storage:
+  shared-work:

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101714">
+  <link rel="icon" href="data:,">
+  <title>MycoMind — Your private app builder</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261206-17">
+  <link rel="stylesheet" href="/static/tool-gateway.css?v=20261206-14">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="MycoMind home">
+      <span class="brand-symbol">m</span>
+      <span class="brand-name">myco<span>mind</span></span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <button class="new-project" id="newProject"><span>＋</span> New app</button>
+    <button class="import-project" id="importGithub"><span>↧</span> Import GitHub repo</button>
+    <label class="import-project folder-picker"><span>▱</span> Choose project folder…
+      <input id="localFolderPicker" type="file" webkitdirectory directory multiple aria-label="Choose a project folder">
+    </label>
+    <button class="import-project" id="importLocalPath" type="button"><span>⌘</span> Import by folder path</button>
+    <div class="project-list" id="projectList" aria-label="Your applications"></div>
+    <div class="sidebar-bottom">
+      <div class="library-mini">
+        <div class="library-icon">▦</div>
+        <div><b>Your component library</b><small id="libraryCount">Loading library…</small></div>
+        <span class="library-pulse"></span>
+      </div>
+      <div class="sidebar-foot">PRIVATE · LOCAL WORKSPACE</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-project">
+        <div class="crumb">MYCOMIND <span>/</span></div>
+        <h1 id="projectTitle">Choose an application</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="connection-pill" id="connection"><i></i> Checking ChatGPT…</span>
+        <span class="stack-pill">TANSTACK + YOUR LIBRARY</span>
+        <button class="icon-button" id="newChat" title="Start a fresh agent conversation" aria-label="Start a fresh agent conversation">↻</button>
+        <button class="preview-button" id="openPreview">Open preview <span>↗</span></button>
+      </div>
+    </header>
+
+    <section class="workspace" id="workspace">
+      <section class="chat-column">
+        <div class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <img class="welcome-logo" src="/static/mycomind-logo.webp" alt="MycoMind" />
+            <p>Describe the app or change you want. MycoMind will inspect your reusable components, build the project in its own folder, run the checks, and give you a live preview.</p>
+            <div class="suggestions">
+              <button data-project="appeal-mail" data-prompt="Build a polished, responsive landing page for Appeal Mail. Use the existing UI components and legal evidence UI from my library. Frontend only."> <span>✳</span><b>Build Appeal Mail</b><small>Landing page using your library</small></button>
+              <button data-prompt="Improve the visual quality and usability of the current application's interface. Inspect the existing components first, make focused improvements, and run the tests."><span>◇</span><b>Refine this app</b><small>Polish layout, interactions, and details</small></button>
+              <button data-action="new-project"><span>▧</span><b>Start a new app</b><small>Create a separate TanStack project</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="composer">
+            <textarea id="prompt" rows="1" placeholder="Tell MycoMind what to build or change…" aria-label="Describe what you want MycoMind to build"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-context"><span class="context-dot"></span><span id="activeProject">Select an app</span><span class="context-divider">·</span><span>Library-first build</span></div>
+              <button type="submit" id="sendButton"><span>Build</span><b>↑</b></button>
+            </div>
+          </form>
+          <div class="composer-note">MycoMind edits only the selected app folder. It does not publish or deploy anything.</div>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector">
+        <div class="inspector-head">
+          <div class="inspector-tabs" role="tablist" aria-label="Project tools">
+            <button class="tab active" data-pane="preview" role="tab" aria-selected="true">Preview</button>
+            <button class="tab" id="computerTab" data-pane="computer" role="tab" aria-selected="false">Computer</button>
+            <button class="tab" data-pane="agents" role="tab" aria-selected="false">Agents</button>
+            <button class="tab" data-pane="jobs" role="tab" aria-selected="false">Jobs</button>
+            <button class="tab" data-pane="approvals" role="tab" aria-selected="false">Approvals</button>
+            <button class="tab" data-pane="tools" role="tab" aria-selected="false">Tools</button>
+            <button class="tab" data-pane="files" role="tab" aria-selected="false">Files</button>
+            <button class="tab" data-pane="library" role="tab" aria-selected="false">Library</button>
+            <button class="tab" data-pane="activity" role="tab" aria-selected="false">Activity</button>
+          </div>
+          <button class="close-inspector" id="closeInspector" aria-label="Close panel">×</button>
+        </div>
+        <div class="inspector-body" id="inspectorBody">
+          <div class="preview-empty">
+            <div class="preview-empty-icon">▣</div>
+            <b>Your live preview will appear here</b>
+            <p>Choose an app, ask MycoMind to build it, then open the preview.</p>
+            <button id="startPreview">Start preview</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="githubDialog" class="project-dialog">
+    <form id="githubImportForm">
+      <h2>Import a GitHub repository</h2>
+      <p>MycoMind will clone a separate local copy. Your original GitHub repository will not be changed.</p>
+      <input id="githubRepoUrl" type="url" required placeholder="https://github.com/owner/repository" autocomplete="url">
+      <input id="githubBranch" type="text" maxlength="200" placeholder="Branch (optional)" autocomplete="off">
+      <input id="githubProjectName" type="text" maxlength="80" placeholder="Project name (optional)" autocomplete="off">
+      <div class="dialog-actions">
+        <button type="button" id="cancelGithub">Cancel</button>
+        <button type="submit">Import repository</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="projectDialog" class="project-dialog">
+    <form id="projectNameForm">
+      <h2>Create a new app</h2>
+      <p>Give your application a name. MycoMind will create it in your separate projects workspace.</p>
+      <input id="projectNameInput" type="text" maxlength="80" required placeholder="e.g. My New App" autocomplete="off">
+      <div class="dialog-actions">
+        <button type="button" id="cancelProject">Cancel</button>
+        <button type="submit">Create app</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/static/app.js?v=20261206-21"></script>
+</body>
+</html>
