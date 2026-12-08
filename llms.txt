@@ -1,0 +1,26 @@
+# LLM guidance — Mycomind
+
+## Purpose and status
+Source-review snapshot containing original and experimental MycoMind app codebases plus a shared library. Read root README and each app's own README/docs/AGENTS. Experimental snapshot may include uncommitted work; this is not proof of production readiness. Compare the two apps and verify request-to-execution paths, tests, and boundaries before proposing consolidation.
+
+## Repository orientation
+- Read `README.md` and project-specific instructions if accessible; inspect the actual file tree and commit history.
+- Verify whether this repository is active, archived, a snapshot, a duplicate, or empty before any changes.
+- Distinguish local files and uncommitted work from the GitHub default branch.
+
+## Agent workflow
+1. Establish the canonical source of truth and the requested scope.
+2. Read relevant architecture, security, product, and vendor documentation.
+3. Prefer a small, independently testable change and reuse existing libraries.
+4. Preserve source history, user data, package licenses, and safe configuration.
+5. Run available tests/builds and report exact results; do not imply unrun checks passed.
+
+## Integrity rules
+- Never invent functionality, verification, or repository contents.
+- Do not commit secrets, private keys, local databases, or personal runtime data.
+- Do not rewrite published history or bypass branch protections.
+- Do not deploy archived or empty repositories as if they were maintained products.
+
+
+## Precedence
+This file supplements project-specific `AGENTS.md`, README, architecture decisions, licenses, and source code. If the current repository state contradicts this guidance, inspect and report the mismatch before acting.
